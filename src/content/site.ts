@@ -1,3 +1,9 @@
+// Vercel sets VERCEL_PROJECT_PRODUCTION_URL at build time (it switches to a custom domain once one
+// is added). Locally the site falls back to the dev server address.
+export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const profile = {
   name: "John Benedict C. Pantalla",
   initials: "JBP",
@@ -10,8 +16,8 @@ export const profile = {
   email: "jbpantalla05@gmail.com",
   github: "https://github.com/jbpantalla",
   linkedin: "https://linkedin.com/in/jbpantalla",
-  // Set to a path such as "/resume.pdf" once a public résumé is ready.
-  resume: null as string | null,
+  // Public copy in /public. Replace that file to update it; set to null to hide the button.
+  resume: "/John-Benedict-Pantalla-Resume.pdf" as string | null,
   focus: [
     "AI & Machine Learning",
     "Internet of Things",

@@ -33,9 +33,10 @@ export function Hero() {
               Contact
             </a>
             {profile.resume && (
-              <a href={profile.resume} className={buttonStyles.secondary}>
+              <a href={profile.resume} target="_blank" rel="noopener" className={buttonStyles.secondary}>
                 <FileText className="size-4" aria-hidden="true" />
                 Résumé
+                <span className="sr-only">(PDF, opens in a new tab)</span>
               </a>
             )}
           </div>

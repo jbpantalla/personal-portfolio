@@ -104,6 +104,32 @@ export function CaseStudy({ sections }: { sections: CaseStudySection[] }) {
 
           {s.figures?.map((f) => <Figure key={f.src} figure={f} />)}
 
+          {s.embed && (
+            <figure className="mt-8">
+              <iframe
+                src={s.embed.src}
+                title={s.embed.title}
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin"
+                referrerPolicy="no-referrer"
+                className="block h-[75svh] min-h-[30rem] max-h-[48rem] w-full rounded-lg border border-line bg-surface"
+              />
+              <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-subtle">
+                <span>{s.embed.caption}</span>
+                <a
+                  href={s.embed.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
+                >
+                  Open in a new tab
+                  <span className="sr-only"> ({s.embed.title})</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </figcaption>
+            </figure>
+          )}
+
           {s.facts && (
             <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
               {s.facts.map((f) => (

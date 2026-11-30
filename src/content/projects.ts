@@ -55,6 +55,8 @@ export type CaseStudySection = {
   listFirst?: boolean;
   /** Labelled results, shown as a grid of value cards. */
   facts?: { label: string; value: string; detail: string }[];
+  /** A live, interactive embed of the project's own public site. */
+  embed?: { src: string; title: string; caption: string };
 };
 
 // Every claim below comes from the project's own documentation or repository.
@@ -587,6 +589,18 @@ export const projects: Project[] = [
             caption: "The closed cover.",
           },
         ],
+      },
+      {
+        id: "live",
+        title: "Try the journal",
+        paragraphs: [
+          "This is the live site. Turn pages with Previous and Next, the arrow keys or a swipe, or search the journal.",
+        ],
+        embed: {
+          src: "https://digital-ethics-journal.vercel.app/#cover",
+          title: "Ethically Me, the live digital ethics journal",
+          caption: "The live journal, embedded from digital-ethics-journal.vercel.app.",
+        },
       },
       {
         id: "contents",

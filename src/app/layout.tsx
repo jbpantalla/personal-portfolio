@@ -3,7 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/ui/RevealObserver";
-import { profile } from "@/content/site";
+import { profile, siteUrl } from "@/content/site";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -19,6 +19,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  openGraph: { type: "website", siteName: profile.name, locale: "en_US" },
+  twitter: { card: "summary_large_image" },
   title: {
     default: `${profile.name} · ${profile.title}`,
     template: `%s · ${profile.name}`,
