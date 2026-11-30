@@ -24,8 +24,9 @@ export function About() {
             <p>
               My thesis team built <span className="text-fg">VERDE</span>, a hydroponic monitoring system that
               combines a YOLOv8 plant-condition model with sensor-based water-quality classification. My part
-              covered dataset collection, image annotation and model training. On the web side, I handled the
-              backend and database for a full-stack campus lost-and-found platform.
+              covered dataset collection, image annotation and augmentation, model training, and the system
+              block diagram and schematic. On the web side, I designed the database, built the REST API and
+              built the admin dashboard for a team-built campus lost-and-found platform.
             </p>
             <p>
               Outside coursework, I&rsquo;ve served the Computer Engineering Organization as Auditor and as Vice

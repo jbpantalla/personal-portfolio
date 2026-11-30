@@ -32,19 +32,11 @@ export function Hero() {
               <Mail className="size-4" aria-hidden="true" />
               Contact
             </a>
-            {profile.resume ? (
+            {profile.resume && (
               <a href={profile.resume} className={buttonStyles.secondary}>
                 <FileText className="size-4" aria-hidden="true" />
                 Résumé
               </a>
-            ) : (
-              <span
-                className={`${buttonStyles.secondary} cursor-not-allowed border-dashed text-subtle hover:border-line-strong hover:bg-transparent`}
-                aria-disabled="true"
-              >
-                <FileText className="size-4" aria-hidden="true" />
-                Résumé <span className="font-mono text-[0.68rem] uppercase tracking-wider">soon</span>
-              </span>
             )}
           </div>
 
@@ -77,28 +69,30 @@ export function Hero() {
         </div>
 
         <div>
-          <dl className="rounded-lg border border-line bg-surface/80 font-mono text-xs backdrop-blur-sm">
+          <div className="rounded-lg border border-line bg-surface/80 font-mono text-xs backdrop-blur-sm">
             <div className="flex items-center justify-between border-b border-line px-5 py-3 text-subtle">
               <span className="uppercase tracking-[0.16em]">Profile</span>
               <span aria-hidden="true">REV 2026</span>
             </div>
-            <Spec term="Institution" value={profile.school} />
-            <Spec term="Program" value={profile.degree} />
-            <Spec term="Graduation" value={profile.graduation} />
-            <div className="px-5 py-4">
-              <dt className="uppercase tracking-[0.14em] text-subtle">Focus</dt>
-              <dd className="mt-3">
-                <ul className="space-y-1.5 font-sans text-sm text-fg">
-                  {profile.focus.map((f) => (
-                    <li key={f} className="flex items-center gap-2.5">
-                      <span className="h-px w-3 bg-signal" aria-hidden="true" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          </dl>
+            <dl>
+              <Spec term="Institution" value={profile.school} />
+              <Spec term="Program" value={profile.degree} />
+              <Spec term="Graduation" value={profile.graduation} />
+              <div className="px-5 py-4">
+                <dt className="uppercase tracking-[0.14em] text-subtle">Focus</dt>
+                <dd className="mt-3">
+                  <ul className="space-y-1.5 font-sans text-sm text-fg">
+                    {profile.focus.map((f) => (
+                      <li key={f} className="flex items-center gap-2.5">
+                        <span className="h-px w-3 bg-signal" aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </Container>
     </section>

@@ -6,6 +6,8 @@ export type Project = {
   subtitle: string;
   category: string;
   summary: string;
+  /** Meta description for the project page; falls back to the summary. Not shown on the page. */
+  description?: string;
   stack: string[];
   /** Idea that was not built: the stack is labelled as proposed technologies. */
   proposed?: boolean;
@@ -63,8 +65,10 @@ export const projects: Project[] = [
     subtitle:
       "IoT-Based Hydroponics System with Sensor–Vision Fusion for Plant Health Monitoring and Nutrient Management",
     category: "Thesis · AI / IoT",
+    description:
+      "A thesis project: hydroponic monitoring and control for lettuce, combining water-quality classification with YOLOv8 plant and pest detection.",
     summary:
-      "A hydroponic monitoring and control system for prototype-scale lettuce cultivation. A Random Forest classifier assesses water quality from pH, EC, temperature and turbidity. YOLOv8 models detect plant condition and pest presence and assess harvest readiness, and a sensor–vision fusion engine combines the water-quality and vision results into a single confidence level. It includes a locally hosted web dashboard, a companion mobile app, GSM SMS alerts, and Full and Semi-Automation modes.",
+      "A hydroponic monitoring and control system for prototype-scale lettuce cultivation. A Random Forest classifier assesses water quality from pH, EC, temperature and turbidity. YOLOv8 models detect plant condition and pest presence and assess harvest readiness, and a sensor–vision fusion engine combines the water-quality and vision results. It includes a locally hosted web dashboard, a companion mobile app, GSM SMS alerts, and Full and Semi-Automation modes.",
     stack: ["Python", "YOLOv8", "PyTorch", "Random Forest", "Raspberry Pi", "Sensors", "GSM"],
     role: "Collected, annotated and augmented lettuce images, trained the YOLOv8 model, and built the block diagram and schematic",
     context: "Undergraduate thesis · team of 4",
@@ -81,7 +85,7 @@ export const projects: Project[] = [
       { value: "4.9 s", label: "Maximum response latency" },
     ],
     metricsNote:
-      "Thesis-reported results from prototype-scale testing with Butterhead and Looseleaf lettuce. mAP@0.5 covers the Healthy, Yellowing and Wilting classes on 200 test images, some showing plants also present in training data. Water-quality accuracy covers 30 readings labelled by threshold rules. Latency is the slowest of 30 timed trials. These are not production or externally validated figures.",
+      "Thesis-reported results from prototype-scale testing with Butterhead and Looseleaf lettuce. mAP@0.5 covers the Healthy, Yellowing and Wilting classes on 200 test images, some showing plants also present in training data. Water-quality accuracy covers 30 readings labeled by threshold rules. Latency is the slowest of 30 timed trials. These are not production or externally validated figures.",
     cardMetricsNote:
       "Thesis-reported results from controlled prototype tests on small test sets, not production or external validation. See the project page for test conditions.",
     caseStudy: [
@@ -163,7 +167,7 @@ export const projects: Project[] = [
       {
         id: "contribution",
         title: "My contribution",
-        paragraphs: ["VERDE was a team project. My part:"],
+        paragraphs: ["This was a team of four. My part:"],
         list: [
           "Collected, annotated and augmented the lettuce image dataset.",
           "Trained the YOLOv8 model.",
@@ -195,7 +199,7 @@ export const projects: Project[] = [
           {
             label: "Water quality",
             value: "100% accuracy",
-            detail: "30 readings, 10 per class, labelled by threshold rules.",
+            detail: "30 readings, 10 per class, labeled by threshold rules.",
           },
           {
             label: "Sensor–vision fusion",
@@ -243,14 +247,16 @@ export const projects: Project[] = [
     title: "Campus Lost and Found",
     subtitle: "Management System",
     category: "Full-Stack Web",
+    description:
+      "A team-built platform for reporting, searching and claiming lost and found items, with a REST API, role-based access and admin review.",
     summary:
       "A web platform where campus users report lost and found items, search reports and file claims. A REST API handles JWT authentication and role-based access, and administrators manually confirm matches and review claims.",
     stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "PostgreSQL"],
     role: "Designed the 5-table PostgreSQL schema, built the 25+ endpoint REST API with JWT and role-based access, and built the admin dashboard",
     context: "Software Design course project · team of 7",
     links: [
+      { label: "Live site (sign-in required)", href: "https://campus-lost-and-found-frontend-snowy.vercel.app/" },
       { label: "GitHub", href: "https://github.com/jbpantalla/campus-lost-and-found" },
-      { label: "Live app (sign-in required)", href: "https://campus-lost-and-found-frontend-snowy.vercel.app/" },
     ],
     image: {
       src: "/projects/campus-lost-and-found/campus-admin-dashboard.png",
@@ -263,16 +269,6 @@ export const projects: Project[] = [
         title: "Overview",
         paragraphs: [
           "Campus Lost and Found is a course project for reporting and recovering lost items on campus. The system has three roles: Student, Staff and Admin.",
-        ],
-        figures: [
-          {
-            src: "/projects/campus-lost-and-found/campus-login.png",
-            width: 1208,
-            height: 600,
-            name: "sign-in page screenshot",
-            alt: "Campus Lost and Found sign-in page with University ID and password fields and a Continue button.",
-            caption: "Sign-in page of the deployed web app.",
-          },
         ],
       },
       {
@@ -327,8 +323,8 @@ export const projects: Project[] = [
         figures: [
           {
             src: "/projects/campus-lost-and-found/campus-admin-dashboard.png",
-            width: 1186,
-            height: 635,
+            width: 928,
+            height: 416,
             name: "admin dashboard screenshot",
             alt: "Campus Lost and Found admin dashboard with sample demo data: four summary cards; a pending claim showing the claimant's proof of ownership with Approve and Reject buttons; and a found-item intake table listing item, location and status.",
             caption:
@@ -339,7 +335,7 @@ export const projects: Project[] = [
       {
         id: "contribution",
         title: "My contribution",
-        paragraphs: ["Campus Lost and Found was built by a team of seven. This list covers my part:"],
+        paragraphs: ["This was a team of seven. My part:"],
         list: [
           "Designed a 5-table relational schema with 8 foreign keys, 11 indexes and CHECK constraints.",
           "Built a 25+ endpoint REST API with JWT authentication, bcrypt password hashing, role-based access control and request validation.",
@@ -361,8 +357,10 @@ export const projects: Project[] = [
   {
     slug: "water-quality-control",
     title: "Water Quality Control System",
-    subtitle: "Embedded pH and TDS control for domestic RO units",
+    subtitle: "Embedded pH and TDS control design for domestic RO units",
     category: "Embedded Systems",
+    description:
+      "A laboratory-scale embedded prototype designed to monitor pH and TDS and control filtration in domestic reverse osmosis units.",
     summary:
       "A laboratory-scale prototype designed to monitor water pH and TDS with an Arduino Uno and switch filtration pumps through relays when readings pass set thresholds, with LED indicators and an I2C LCD for status.",
     stack: ["Arduino Uno", "pH Sensor", "TDS Sensor", "Relay Control", "I2C LCD"],
@@ -379,7 +377,7 @@ export const projects: Project[] = [
         id: "overview",
         title: "Overview",
         paragraphs: [
-          "A team-of-4 embedded systems project, built as a laboratory-scale prototype for domestic reverse osmosis (RO) units.",
+          "This embedded systems project was built by a team of four as a laboratory-scale prototype for domestic reverse osmosis (RO) units.",
         ],
       },
       {
@@ -393,16 +391,16 @@ export const projects: Project[] = [
         id: "hardware",
         title: "Hardware",
         list: [
-          "Arduino Uno",
-          "pH sensor module and probe",
-          "TDS sensor module and probe",
-          "16x2 I2C LCD",
-          "Two 2-channel relay modules",
-          "Two water pumps",
-          "An RO booster pump",
-          "An RO membrane with housing",
-          "An alkaline mineral filter",
-          "Indicator LEDs",
+          "Arduino Uno.",
+          "pH sensor module and probe.",
+          "TDS sensor module and probe.",
+          "16x2 I2C LCD.",
+          "Two 2-channel relay modules.",
+          "Two water pumps.",
+          "An RO booster pump.",
+          "An RO membrane with housing.",
+          "An alkaline mineral filter.",
+          "Indicator LEDs.",
         ],
       },
       {
@@ -425,7 +423,7 @@ export const projects: Project[] = [
             dark: true,
             name: "control flow diagram",
             alt: "Designed control flow in three stages: 01 Sense, pH and TDS sensors; 02 Control, an Arduino Uno, with status on an I2C LCD and LEDs; 03 Actuate, relay-switched RO and alkaline filtration pumps. A return path from stage 03 to stage 01 is designed to recirculate treated water to be rechecked.",
-            caption: "Designed control flow, showing the intended design.",
+            caption: "Intended control flow of the design.",
           },
         ],
       },
@@ -450,11 +448,13 @@ export const projects: Project[] = [
     title: "Hera's Shield",
     subtitle: "Smart-straw IoT safety concept",
     category: "IoT · Concept",
+    description:
+      "A smart-straw safety concept pairing pH and TDS sensors with alerts and a companion app. Not built; it cannot identify specific substances.",
     summary:
       "A proposed smart-straw design intended to flag unusual changes in drink chemistry that may indicate tampering. The design pairs pH and TDS sensors with an ESP32 that would trigger discreet vibration and LED alerts, and a companion app with GPS SOS, location sharing and emergency-contact alerts. It was not built or validated and cannot identify specific substances.",
     stack: ["ESP32", "pH Sensor", "TDS Sensor", "Mobile App Concept"],
     proposed: true,
-    role: "Hardware and sensor design, documentation and 3D modeling of the straw",
+    role: "Worked on hardware and sensor design and documentation, and 3D modeled the straw",
     context: "Top 8 · Alertong Arduino Hackathon 2025 · team of 4",
     links: [],
     image: {
@@ -493,11 +493,11 @@ export const projects: Project[] = [
         paragraphs: ["The proposed straw would include:"],
         listFirst: true,
         list: [
-          "A straw with a sensor housing",
-          "pH and TDS sensors",
-          "An ESP32",
-          "A vibration motor and an LED indicator",
-          "A rechargeable lithium battery",
+          "A straw with a sensor housing.",
+          "pH and TDS sensors.",
+          "An ESP32.",
+          "A vibration motor and an LED indicator.",
+          "A rechargeable lithium battery.",
         ],
         figures: [
           {
@@ -525,10 +525,10 @@ export const projects: Project[] = [
         title: "Companion app concept",
         paragraphs: ["The proposed companion app would offer:"],
         list: [
-          "GPS SOS alerts",
-          "Live location sharing",
-          "Emergency-contact notifications",
-          "Incident reporting",
+          "GPS SOS alerts.",
+          "Live location sharing.",
+          "Emergency-contact notifications.",
+          "Incident reporting.",
         ],
       },
       {
@@ -553,6 +553,8 @@ export const projects: Project[] = [
     title: "Ethically Me",
     subtitle: "Digital Ethics Journal",
     category: "Web · Interactive",
+    description:
+      "A digital ethics journal built as one self-contained web page shaped like a book, with search, page links and no external libraries.",
     summary:
       "A digital ethics journal built as one self-contained web page shaped like a leather-bound book. Readers turn pages with buttons, arrow keys or swipes, search the text and link directly to a page. It uses no external files or libraries, and includes ARIA labels and a reduced-motion mode.",
     stack: ["HTML", "CSS", "JavaScript"],
@@ -604,7 +606,7 @@ export const projects: Project[] = [
             width: 1440,
             height: 900,
             name: "contents page screenshot",
-            alt: "Open journal on page 1 of 15. The left page has a framed photo of a person standing outdoors with arms outstretched, the title Ethically Me, an introduction and three icons labelled Values, Choices and Reflection. The right page is a Contents list with Section 1, two parts of six moral moments each, and Section 3. A search box sits above the book; Previous and Next buttons and a progress bar sit below it.",
+            alt: "Open journal on page 1 of 15. The left page has a framed photo of a person standing outdoors with arms outstretched, the title Ethically Me, an introduction and three icons labeled Values, Choices and Reflection. The right page is a Contents list with Section 1, two parts of six moral moments each, and Section 3. A search box sits above the book; Previous and Next buttons and a progress bar sit below it.",
             caption: "Page 1: cover and contents.",
           },
         ],

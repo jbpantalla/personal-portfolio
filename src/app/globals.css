@@ -20,6 +20,8 @@
   html {
     background-color: var(--color-bg);
     color-scheme: dark;
+    /* Keeps anchor targets and focused items clear of the sticky header. */
+    scroll-padding-top: 5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -47,8 +49,14 @@
     border-radius: 2px;
   }
 
-  section[id] {
-    scroll-margin-top: 5rem;
+  /* Header controls are never behind the header: cancel the offset for them, or tabbing to them
+     scrolls the page. The padding on the phone menu undoes the margin inside its own scroll area. */
+  header :is(a, summary) {
+    scroll-margin-top: -5rem;
+  }
+
+  header details nav {
+    scroll-padding-top: 5rem;
   }
 }
 

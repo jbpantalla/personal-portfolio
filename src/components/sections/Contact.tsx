@@ -5,6 +5,8 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Contact() {
+  const [user, domain] = profile.email.split("@");
+
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line py-24 sm:py-32">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
@@ -24,10 +26,13 @@ export function Contact() {
 
           <a
             href={`mailto:${profile.email}`}
-            className="group mt-10 inline-flex max-w-full items-center gap-3 border-b border-line-strong pb-2 font-mono text-lg break-all text-fg transition-colors hover:border-signal sm:text-2xl"
+            className="group mt-10 inline-flex max-w-full items-center gap-3 border-b border-line-strong pb-2 font-mono text-lg text-fg transition-colors hover:border-signal sm:text-2xl"
           >
             <Mail className="size-5 shrink-0 text-signal" aria-hidden="true" />
-            {profile.email}
+            <span className="min-w-0 break-words">
+              {user}@<wbr />
+              {domain}
+            </span>
             <ArrowUpRight
               className="size-5 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
               aria-hidden="true"

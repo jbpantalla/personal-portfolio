@@ -34,15 +34,21 @@ export function Header() {
       details.open = false;
       details.querySelector("summary")?.focus();
     };
+    const onPressOutside = (e: PointerEvent) => {
+      const details = menu.current;
+      if (details?.open && !details.contains(e.target as Node)) details.open = false;
+    };
     // The panel is hidden from md up; close it there so it doesn't reappear open when the window narrows.
     const desktop = matchMedia("(min-width: 48rem)");
     const onBreakpoint = () => {
       if (desktop.matches && menu.current) menu.current.open = false;
     };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPressOutside);
     desktop.addEventListener("change", onBreakpoint);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPressOutside);
       desktop.removeEventListener("change", onBreakpoint);
     };
   }, []);
@@ -53,12 +59,12 @@ export function Header() {
         <Link
           href="/#top"
           className="group flex items-center gap-2.5 font-mono text-sm text-fg"
-          aria-label={`${profile.name}, back to top`}
         >
           <span className="grid size-8 place-items-center rounded border border-line-strong text-[0.7rem] font-medium tracking-wider transition-colors group-hover:border-signal group-hover:text-signal">
             {profile.initials}
           </span>
           <span className="hidden text-muted sm:inline">Pantalla</span>
+          <span className="sr-only">, back to top</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">

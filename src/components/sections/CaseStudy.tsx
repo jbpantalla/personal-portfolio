@@ -90,7 +90,7 @@ export function CaseStudy({ sections }: { sections: CaseStudySection[] }) {
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-signal" aria-hidden="true">
             {String(i + 1).padStart(2, "0")}
           </p>
-          <h2 id={s.id} className="mt-2 scroll-mt-24 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          <h2 id={s.id} className="mt-2 scroll-mt-4 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
             {s.title}
           </h2>
 

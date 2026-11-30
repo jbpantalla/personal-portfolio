@@ -12,7 +12,13 @@ const icons: Record<string, typeof Leaf> = {
   "ethically-me": BookOpen,
 };
 
-function Visual({ project, className }: { project: Project; className: string }) {
+// Rendered image widths, from the 72rem container, grid gaps, borders and card padding below.
+const FEATURED_SIZES =
+  "(min-width: 72rem) 422px, (min-width: 64rem) calc((100vw - 66px) / 2.15 - 83px), (min-width: 40rem) calc(100vw - 148px), calc(100vw - 92px)";
+const CARD_SIZES =
+  "(min-width: 72rem) 480px, (min-width: 48rem) calc(50vw - 96px), (min-width: 40rem) calc(100vw - 116px), calc(100vw - 84px)";
+
+function Visual({ project, className, sizes }: { project: Project; className: string; sizes: string }) {
   if (project.image) {
     return (
       <div
@@ -23,7 +29,7 @@ function Visual({ project, className }: { project: Project; className: string })
           src={project.image.src}
           alt={project.image.alt}
           fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes={sizes}
           className={project.image.cover ? "object-cover" : "object-contain"}
         />
       </div>
@@ -105,7 +111,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-line p-6 sm:p-10 lg:border-t-0 lg:border-l">
-          <Visual project={project} className="aspect-[4/3] w-full lg:aspect-auto lg:flex-1" />
+          <Visual project={project} sizes={FEATURED_SIZES} className="aspect-[4/3] w-full lg:aspect-auto lg:flex-1" />
           {project.metrics && (
             <figure>
               {/* Stacked below sm: three columns leave ~46px per value at 320px, too narrow for "96.67%". */}
@@ -133,7 +139,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <article className="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-line-strong sm:p-6">
-      <Visual project={project} className="aspect-[2/1] w-full" />
+      <Visual project={project} sizes={CARD_SIZES} className="aspect-[2/1] w-full" />
       <div className="mt-6 flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-4">
           <Meta project={project} />

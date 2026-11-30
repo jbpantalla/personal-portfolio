@@ -15,7 +15,7 @@ export function Projects() {
           index="01"
           label="Selected work"
           title="Projects"
-          intro="Systems I have helped design and build across machine learning, IoT, embedded hardware and the web."
+          intro="Projects across machine learning, IoT, embedded hardware and the web, including one concept design."
         />
         {featured && (
           <Reveal>

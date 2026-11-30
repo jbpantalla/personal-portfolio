@@ -21,7 +21,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: {
     default: `${profile.name} · ${profile.title}`,
-    template: `%s · ${profile.shortName}`,
+    template: `%s · ${profile.name}`,
   },
   description: `${profile.title} at ${profile.school}. ${profile.intro}`,
 };

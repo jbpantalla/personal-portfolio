@@ -1,6 +1,5 @@
 export const profile = {
   name: "John Benedict C. Pantalla",
-  shortName: "John Benedict Pantalla",
   initials: "JBP",
   title: "Computer Engineering Student",
   intro:
