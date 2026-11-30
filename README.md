@@ -7,8 +7,7 @@ The site showcases my work in artificial intelligence and machine learning, the
 Internet of Things, embedded systems, full-stack web development, and hardware and
 software engineering.
 
-> **Status:** The homepage and all five project case studies are built. The site has not been
-> deployed yet.
+**Live site:** https://jbpantalla-portfolio.vercel.app
 
 ## Projects
 
@@ -24,8 +23,8 @@ software engineering.
 
 - Home, a single page with these sections: Projects, Toolkit, About, Experience,
   Credentials and Contact
-- `/projects/[slug]`, one page per project (all five case studies built; the site is not
-  deployed)
+- `/projects/[slug]`, one case-study page per project
+- `/sitemap.xml`, `/robots.txt` and a generated link-preview image
 
 ## Stack
 
@@ -50,3 +49,8 @@ npm run lint       # ESLint
 npm run build      # production build
 npm run start      # serve the production build
 ```
+
+## Deployment
+
+Hosted on Vercel and connected to this repository. Every push to `main` deploys to
+production; pushes to other branches create preview deployments.
