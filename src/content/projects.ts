@@ -560,7 +560,7 @@ export const projects: Project[] = [
     summary:
       "A digital ethics journal built as one self-contained web page shaped like a leather-bound book. Readers turn pages with buttons, arrow keys or swipes, search the text and link directly to a page. It uses no external files or libraries, and includes ARIA labels and a reduced-motion mode.",
     stack: ["HTML", "CSS", "JavaScript"],
-    role: "I built the HTML, CSS, and JavaScript front end.",
+    role: "Built the HTML, CSS, and JavaScript front end.",
     context: "Ethics course · Individual project",
     links: [
       { label: "Live site", href: "https://digital-ethics-journal.vercel.app/" },
