@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- At 24 px and below the stroked letters blur, so a pixel-grid version (1 px strokes at 16 px) takes over. -->
+  <style>.s{display:none}@media (max-width:24px){.l{display:none}.s{display:inline}}</style>
+  <g class="l">
+    <rect x="1" y="1" width="62" height="62" rx="8" fill="#0a0d10" stroke="#2b353e" stroke-width="2"/>
+    <path d="M11 18H21M19 18V38C19 43 16.5 46 13 46C10.5 46 9 44.5 8.5 42M27 46V18H32.5C36 18 37.5 20.5 37.5 24.5C37.5 28.5 36 32 32.5 32H27M32.5 32H33.5C37 32 39 35 39 39C39 43 37 46 33.5 46H27M44 46V18H50C53.5 18 55.5 21 55.5 25C55.5 29 53.5 32 50 32H44" fill="none" stroke="#e7ebee" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="s">
+    <rect x="2" y="2" width="60" height="60" rx="6" fill="#0a0d10" stroke="#2b353e" stroke-width="4"/>
+    <path shape-rendering="crispEdges" fill="#e7ebee" d="M8 16h12v4h-12zM24 16h8v4h-8zM40 16h8v4h-8zM16 20h4v4h-4zM24 20h4v4h-4zM32 20h4v4h-4zM40 20h4v4h-4zM48 20h4v4h-4zM16 24h4v4h-4zM24 24h4v4h-4zM32 24h4v4h-4zM40 24h4v4h-4zM48 24h4v4h-4zM16 28h4v4h-4zM24 28h8v4h-8zM40 28h8v4h-8zM16 32h4v4h-4zM24 32h4v4h-4zM32 32h4v4h-4zM40 32h4v4h-4zM8 36h4v4h-4zM16 36h4v4h-4zM24 36h4v4h-4zM32 36h4v4h-4zM40 36h4v4h-4zM12 40h4v4h-4zM24 40h8v4h-8zM40 40h4v4h-4z"/>
+  </g>
+</svg>
