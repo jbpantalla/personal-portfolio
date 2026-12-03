@@ -22,9 +22,9 @@ software engineering.
 ## Site structure
 
 - Home, a single page with these sections: Projects, Toolkit, About, Experience,
-  Credentials and Contact
-- `/projects/[slug]`, one case-study page per project
-- `/sitemap.xml`, `/robots.txt` and a generated link-preview image
+  Credentials and Contact. Each project is a card on this page; there are no
+  separate project pages.
+- `/sitemap.xml` (home page only), `/robots.txt` and a generated link-preview image
 
 ## Stack
 
