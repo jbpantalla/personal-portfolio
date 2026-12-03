@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowDownRight, FileText, Mail } from "lucide-react";
 import { profile } from "@/content/site";
 import { Container, buttonStyles } from "@/components/ui/primitives";
@@ -13,14 +14,26 @@ export function Hero() {
             <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
             {profile.title}
           </p>
-          <h1
-            id="hero-title"
-            className="mt-6 text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.03em] text-fg sm:text-6xl lg:text-7xl"
-          >
-            John Benedict
-            <br />
-            C. Pantalla
-          </h1>
+          {/* Photo sits beside the name; above it on phones, where there is no room. */}
+          <div className="mt-6 flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:gap-8 lg:gap-6 xl:gap-8">
+            <h1
+              id="hero-title"
+              className="text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.03em] text-fg sm:text-6xl xl:text-7xl"
+            >
+              John Benedict
+              <br />
+              C. Pantalla
+            </h1>
+            <Image
+              src="/john-benedict-pantalla.png"
+              alt={`Portrait of ${profile.name}`}
+              width={360}
+              height={360}
+              sizes="(min-width: 80rem) 10rem, (min-width: 64rem) 7rem, (min-width: 40rem) 10rem, 7rem"
+              preload
+              className="size-28 shrink-0 rounded-full border border-line-strong sm:size-40 lg:size-28 xl:size-40"
+            />
+          </div>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{profile.intro}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
