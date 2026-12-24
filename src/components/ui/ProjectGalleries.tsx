@@ -17,11 +17,11 @@ function Figure({ figure, index, sizes, frame, crop }: { figure: ProjectFigure; 
       {/* Clicking the image opens the in-page viewer (JavaScript only); the link below is the keyboard and no-JavaScript route. */}
       <div data-viewer-index={index} className="cursor-zoom-in">
         {frame ? (
-          <div className="relative aspect-square overflow-hidden rounded-lg border border-line" style={{ backgroundColor: frame }}>
+          <div className="relative aspect-square overflow-hidden rounded-sm border border-line" style={{ backgroundColor: frame }}>
             <Image src={figure.src} alt={figure.alt} fill sizes={sizes} className="object-contain" />
           </div>
         ) : crop ? (
-          <div className="relative aspect-[3/2] overflow-hidden rounded-lg border border-line">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-sm border border-line">
             <Image src={figure.src} alt={figure.alt} fill sizes={sizes} className="object-cover object-center" />
           </div>
         ) : (
@@ -31,7 +31,7 @@ function Figure({ figure, index, sizes, frame, crop }: { figure: ProjectFigure; 
             height={figure.height}
             alt={figure.alt}
             sizes={sizes}
-            className="h-auto w-full rounded-lg border border-line"
+            className="h-auto w-full rounded-sm border border-line"
           />
         )}
       </div>

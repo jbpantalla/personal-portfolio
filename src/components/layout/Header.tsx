@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { navItems, profile } from "@/content/site";
+import { navItems, profile, refdes } from "@/content/site";
 
 export function Header() {
   const [active, setActive] = useState<string | null>(null);
@@ -11,7 +11,7 @@ export function Header() {
   // hydration still closes on Escape, link click and resize.
   const menu = useRef<HTMLDetailsElement>(null);
 
-  // Highlight the section currently in view.
+  // Highlight the section currently in view, and light the bus down to it.
   useEffect(() => {
     const sections = navItems
       .map((n) => document.getElementById(n.id))
@@ -19,7 +19,15 @@ export function Header() {
     if (sections.length === 0) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          setActive(target.id);
+          // Earlier ones too: a jump link or the End key can skip straight past them.
+          for (const s of sections) {
+            s.dataset.live = "";
+            if (s === target) break;
+          }
+        }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -54,13 +62,13 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line-strong bg-bg/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link
           href="/#top"
           className="group flex items-center gap-2.5 font-mono text-sm text-fg"
         >
-          <span className="grid size-8 place-items-center rounded border border-line-strong text-[0.7rem] font-medium tracking-wider transition-colors group-hover:border-signal group-hover:text-signal">
+          <span className="logo-chip grid size-8 place-items-center rounded-sm border bg-raised border-line-strong text-[0.7rem] font-medium tracking-wider transition-colors group-hover:border-signal group-hover:text-signal">
             {profile.initials}
           </span>
           <span className="hidden text-muted sm:inline">Pantalla</span>
@@ -79,7 +87,7 @@ export function Header() {
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3 -bottom-px h-px bg-signal transition-opacity ${
+                    className={`nav-pad ${
                       active === item.id ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -112,10 +120,10 @@ export function Header() {
           {/* Scrolls within the space below the 4rem header, so every link stays reachable in landscape. */}
           <nav
             aria-label="Primary"
-            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y border-line bg-bg"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y border-line-strong bg-bg"
           >
             <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3">
-              {navItems.map((item, i) => (
+              {navItems.map((item) => (
                 <li key={item.id} className="border-line/60 not-last:border-b">
                   <Link
                     href={`/#${item.id}`}
@@ -124,7 +132,7 @@ export function Header() {
                     }}
                     className="flex items-baseline gap-4 py-3.5 text-base text-fg"
                   >
-                    <span className="font-mono text-xs text-subtle">0{i + 1}</span>
+                    <span className="w-7 font-mono text-xs text-copper" aria-hidden="true">{refdes[item.id]}</span>
                     {item.label}
                   </Link>
                 </li>

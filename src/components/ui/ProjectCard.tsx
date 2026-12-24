@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BookOpen, Droplets, Leaf, Search, ShieldCheck } from "lucide-react";
 import type { Project } from "@/content/projects";
+import { BoardFrame } from "./BoardFrame";
 import { ImagePlaceholder, Tag } from "./primitives";
 import { ProjectGalleries } from "./ProjectGalleries";
 
@@ -20,7 +21,7 @@ function Visual({ project, className, sizes }: { project: Project; className: st
   if (project.image) {
     return (
       <div
-        className={`relative overflow-hidden rounded-lg border border-line ${className}`}
+        className={`relative overflow-hidden rounded-sm border border-line ${className}`}
         style={{ background: project.image.background }}
       >
         <Image
@@ -74,10 +75,10 @@ function Meta({ project }: { project: Project }) {
 
 export function FeaturedProjectCard({ project }: { project: Project }) {
   return (
-    <article className="overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong">
+    <article className="board">
       <div className="grid gap-0 lg:grid-cols-[1.15fr_1fr]">
         <div className="p-6 sm:p-10">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-signal-dim px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-signal">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-sm border border-signal-dim px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-signal">
             Featured thesis project
           </p>
           <Meta project={project} />
@@ -102,11 +103,11 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
           {project.metrics && (
             <figure className="flex flex-1 flex-col">
               {/* One column below sm (too narrow for "96.67%" beside another value), a 2×2 grid above. */}
-              <dl className="grid flex-1 grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:auto-rows-fr">
+              <dl className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:auto-rows-fr">
                 {project.metrics.map((m) => (
-                  <div key={m.label} className="flex flex-col justify-center bg-surface px-3 py-4 sm:px-4">
+                  <div key={m.label} className="readout flex flex-col justify-center px-3 pt-4 pb-6 sm:px-4">
                     <dt className="order-2 mt-1.5 text-[0.72rem] leading-snug text-muted">{m.label}</dt>
-                    <dd className="order-1 font-mono text-xl font-medium text-fg sm:text-2xl">{m.value}</dd>
+                    <dd className="order-1 font-mono text-xl font-medium tabular-nums text-signal sm:text-2xl">{m.value}</dd>
                     {m.detail && <dd className="order-3 mt-1.5 text-[0.7rem] leading-snug text-subtle">{m.detail}</dd>}
                   </div>
                 ))}
@@ -123,21 +124,17 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
           <ProjectGalleries galleries={project.galleries} width="full" />
         </div>
       )}
+      <BoardFrame trace />
     </article>
   );
 }
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-line-strong sm:p-6">
+    <article className="board flex h-full flex-col p-5 sm:p-6">
       <Visual project={project} sizes={CARD_SIZES} className="aspect-[2/1] w-full" />
       <div className="mt-6 flex flex-1 flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <Meta project={project} />
-          <span className="font-mono text-xs text-subtle" aria-hidden="true">
-            {String(index).padStart(2, "0")}
-          </span>
-        </div>
+        <Meta project={project} />
         <h3 className="mt-3 text-xl font-semibold tracking-tight text-fg sm:text-2xl">{project.title}</h3>
         <p className="mt-1 text-sm text-fg/80">{project.subtitle}</p>
         <p className="mt-4 text-[0.92rem] leading-relaxed text-muted">{project.summary}</p>
@@ -170,6 +167,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           <Links project={project} />
         </div>
       </div>
+      <BoardFrame trace />
     </article>
   );
 }

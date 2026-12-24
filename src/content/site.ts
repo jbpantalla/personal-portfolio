@@ -26,6 +26,9 @@ export const profile = {
   ],
 };
 
+/** The hero's four chips and headline line, in the order they light up. */
+export const heroPhrases = ["Embedded Systems", "Software Development", "Internet of Things", "Edge AI & Computer Vision"];
+
 export const navItems = [
   { id: "projects", label: "Projects" },
   { id: "toolkit", label: "Toolkit" },
@@ -34,3 +37,6 @@ export const navItems = [
   { id: "credentials", label: "Credentials" },
   { id: "contact", label: "Contact" },
 ] as const;
+
+/** Section markers, named like parts on a board. U1 to U4 are the hero's chips. */
+export const refdes = { projects: "U5", toolkit: "RN1", about: "Y1", experience: "K1", credentials: "TP1", contact: "J1" };

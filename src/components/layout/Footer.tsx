@@ -5,7 +5,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line-strong">
       <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm text-fg">{profile.name}</p>
@@ -40,6 +40,8 @@ export function Footer() {
           </Link>
         </div>
       </Container>
+      {/* Gold fingers: the board ends in an edge connector. */}
+      <div className="edge-fingers" aria-hidden="true" />
     </footer>
   );
 }

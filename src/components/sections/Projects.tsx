@@ -1,5 +1,7 @@
 import { projects } from "@/content/projects";
-import { Container, SectionHeading } from "@/components/ui/primitives";
+import { refdes } from "@/content/site";
+import { BoardSection } from "@/components/ui/BoardSection";
+import { SectionHeading } from "@/components/ui/primitives";
 import { FeaturedProjectCard, ProjectCard } from "@/components/ui/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -8,30 +10,28 @@ export function Projects() {
   const rest = projects.filter((p) => !p.featured);
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="py-24 sm:py-32">
-      <Container>
-        <SectionHeading
-          id="projects-title"
-          index="01"
-          label="Selected work"
-          title="Projects"
-          intro="Projects across machine learning, IoT, embedded hardware and the web, including one concept design."
-        />
-        {featured && (
-          <Reveal>
-            <FeaturedProjectCard project={featured} />
-          </Reveal>
-        )}
-        <ul className="mt-6 grid gap-6 md:grid-cols-2">
-          {rest.map((p, i) => (
-            <li key={p.slug}>
-              <Reveal className="h-full">
-                <ProjectCard project={p} index={i + 2} />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
+    <BoardSection id="projects">
+      <SectionHeading
+        id="projects-title"
+        refdes={refdes.projects}
+        label="Selected work"
+        title="Projects"
+        intro="Projects across machine learning, IoT, embedded hardware and the web, including one concept design."
+      />
+      {featured && (
+        <Reveal>
+          <FeaturedProjectCard project={featured} />
+        </Reveal>
+      )}
+      <ul className="mt-6 grid gap-6 md:grid-cols-2">
+        {rest.map((p) => (
+          <li key={p.slug}>
+            <Reveal className="h-full">
+              <ProjectCard project={p} />
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </BoardSection>
   );
 }

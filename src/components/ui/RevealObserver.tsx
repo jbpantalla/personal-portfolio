@@ -27,7 +27,23 @@ export function RevealObserver() {
     document.querySelectorAll("[data-reveal]").forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight) observer.observe(el);
     });
-    return () => observer.disconnect();
+
+    // The hero's CSS animations run only while it is on screen in a visible tab.
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
+    let onScreen = true;
+    const update = () => hero?.toggleAttribute("data-paused", !onScreen || document.hidden);
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
+    if (hero) heroObserver.observe(hero);
+    document.addEventListener("visibilitychange", update);
+
+    return () => {
+      observer.disconnect();
+      heroObserver.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
   }, []);
   return null;
 }

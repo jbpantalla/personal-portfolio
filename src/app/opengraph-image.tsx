@@ -17,15 +17,29 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          backgroundColor: "#0a0d10",
-          backgroundImage:
-            "linear-gradient(to right, rgba(231,235,238,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(231,235,238,0.05) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          color: "#e7ebee",
+          position: "relative",
+          backgroundColor: "#07100c",
+          color: "#e8f0ea",
         }}
       >
+        {/* Traces and pads in the margins, clear of the text. */}
+        <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" style={{ position: "absolute", top: 0, left: 0 }}>
+          <g stroke="#cf9160" strokeWidth="2">
+            <path d="M0 24H1110L1160 74V390" />
+            <path d="M0 38H1104L1146 80V330" />
+            <path d="M1200 440H1160L1120 480V592H640" />
+            <path d="M0 606H560L574 592" />
+          </g>
+          <g fill="#07100c" stroke="#cf9160" strokeWidth="4">
+            <circle cx="1160" cy="396" r="7" />
+            <circle cx="1146" cy="336" r="7" />
+            <circle cx="633" cy="592" r="7" />
+            <circle cx="579" cy="587" r="7" />
+          </g>
+          <path d="M300 24H380M1146 180V230" stroke="#5fd394" strokeWidth="4" />
+        </svg>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 24 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, color: "#9aa5af", letterSpacing: 4 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, color: "#a2b3a8", letterSpacing: 4 }}>
             <div style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#5fd394" }} />
             {profile.title.toUpperCase()}
           </div>
@@ -34,7 +48,7 @@ export default function Image() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>{profile.name}</div>
-          <div style={{ marginTop: 28, fontSize: 34, lineHeight: 1.35, color: "#9aa5af", maxWidth: 900 }}>
+          <div style={{ marginTop: 28, fontSize: 34, lineHeight: 1.35, color: "#a2b3a8", maxWidth: 900 }}>
             {profile.intro}
           </div>
         </div>
@@ -43,7 +57,7 @@ export default function Image() {
           {profile.focus.map((f) => (
             <div
               key={f}
-              style={{ display: "flex", padding: "8px 16px", border: "1px solid #2b353e", borderRadius: 6, color: "#e7ebee" }}
+              style={{ display: "flex", padding: "8px 16px", backgroundColor: "#0c1712", border: "2px solid #1c2d24", borderRadius: 4, color: "#e8f0ea" }}
             >
               {f}
             </div>

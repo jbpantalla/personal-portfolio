@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0a0d10;
-  --color-surface: #0f1418;
-  --color-raised: #141a1f;
-  --color-line: #1e262d;
-  --color-line-strong: #2b353e;
-  --color-fg: #e7ebee;
-  --color-muted: #9aa5af;
-  --color-subtle: #75828e;
+  /* Board: solder mask, near-black with a green tint. */
+  --color-bg: #07100c;
+  --color-surface: #0c1712;
+  --color-raised: #12211a;
+  --color-line: #1c2d24;
+  --color-line-strong: #345041;
+  --color-fg: #e8f0ea;
+  --color-muted: #a2b3a8;
+  --color-subtle: #82968a;
+  /* Copper is the material: resting traces, pads and pins. Green is the current: anything live. */
+  --color-copper: #cf9160;
+  --color-copper-dim: #6b4a30;
   --color-signal: #5fd394;
   --color-signal-dim: #2c6b4a;
 
@@ -60,13 +64,10 @@
   }
 }
 
-/* Fine engineering grid, faded toward the edges. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(231 235 238 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(231 235 238 / 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%);
+/* Via grid: small drilled dots at a fixed pitch across the board. */
+.bg-vias {
+  background-image: radial-gradient(circle, rgb(207 145 96 / 0.16) 1px, transparent 1.5px);
+  background-size: 32px 32px;
 }
 
 .bg-grid-fine {
@@ -74,4 +75,375 @@
     linear-gradient(to right, rgb(231 235 238 / 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(231 235 238 / 0.05) 1px, transparent 1px);
   background-size: 20px 20px;
+}
+
+/* Hero circuit. The rules here are the finished, static board: every trace drawn, every chip lit. */
+.circuit {
+  font-family: var(--font-mono);
+
+  .trace { stroke: var(--color-copper-dim); stroke-width: 1.5; }
+  .pulse { stroke: var(--color-signal); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+  .via { stroke: var(--color-copper); stroke-width: 2; fill: var(--color-bg); }
+  .pad, .pin-one { fill: var(--color-copper); }
+  .pin { stroke: var(--color-copper); stroke-width: 4; }
+  .silk { stroke: var(--color-subtle); }
+  .refdes { fill: var(--color-subtle); font-size: 11px; }
+  .chip-lit ~ .refdes { fill: var(--color-muted); }
+  .chip { fill: var(--color-raised); stroke: var(--color-line-strong); }
+  .chip-label { fill: var(--color-muted); font-family: var(--font-sans); font-weight: 500; }
+  .chip-lit { fill: var(--color-fg); font-family: var(--font-sans); font-weight: 500; }
+  .chip-halo { fill: none; stroke: var(--color-signal); stroke-width: 6; opacity: 0.16; }
+  .chip-on { fill: #143324; stroke: var(--color-signal); stroke-width: 1.5; }
+}
+
+.phrases {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: max-content max-content;
+  }
+}
+
+/* Bus: one trace down the left margin of the page, with a node per section. Lit by default. */
+.bus {
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  max-width: 72rem;
+  pointer-events: none;
+  --bus-x: 7px;
+
+  @media (min-width: 40rem) {
+    --bus-x: 9px;
+  }
+}
+
+.bus-line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--bus-x);
+  width: 2px;
+  background: var(--color-copper-dim);
+}
+
+/* The bus leaves the left edge of the hero's title block and turns down the margin. */
+.bus-start {
+  position: absolute;
+  top: 50%;
+  bottom: -1px;
+  right: 100%;
+  width: 13px;
+  border: solid var(--color-copper-dim);
+  border-width: 2px 0 0 2px;
+
+  @media (min-width: 40rem) {
+    width: 23px;
+  }
+}
+
+.bus-on {
+  background: var(--color-signal);
+  transform-origin: top;
+}
+
+/* The bus ends in the contact connector. */
+.bus-section:last-child .bus-line {
+  bottom: auto;
+  height: 6.5rem;
+
+  @media (min-width: 40rem) {
+    height: 8.5rem;
+  }
+}
+
+/* Centred on the section label's 20px line; the branch is cut where the label begins. */
+.bus-node {
+  position: absolute;
+  top: calc(6rem + 1px);
+  left: calc(var(--bus-x) - 4px);
+  width: 14px;
+
+  .bus-branch { stroke: var(--color-copper-dim); stroke-width: 2; }
+  .bus-pad { fill: var(--color-bg); stroke: var(--color-copper); stroke-width: 2; }
+  .bus-lit { stroke: var(--color-signal); stroke-width: 2; fill: var(--color-signal); }
+
+  @media (min-width: 40rem) {
+    top: calc(8rem + 1px);
+    width: 23px;
+  }
+}
+
+/* A panel of the board: project cards, awards, experience. Pair with <BoardFrame />. */
+.board {
+  position: relative;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.board-pads {
+  --pad: radial-gradient(circle, var(--color-bg) 1.5px, var(--color-copper) 2px 4px, transparent 4.5px);
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  background: var(--pad) 0 0, var(--pad) 100% 0, var(--pad) 0 100%, var(--pad) 100% 100%;
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+}
+
+.board-pads-lit {
+  --pad: radial-gradient(circle, var(--color-fg) 1.5px, var(--color-signal) 2px 4px, rgb(95 211 148 / 0.35) 4.5px, transparent 10px);
+  inset: 0;
+  background-size: 20px 20px;
+  opacity: 0;
+}
+
+.board-trace {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--color-signal);
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.board:has(:focus-visible) {
+  > .board-trace { stroke-dashoffset: 0; opacity: 1; }
+  > .board-pads-lit { opacity: 1; }
+}
+
+@media (hover: hover) {
+  .board:hover {
+    > .board-trace { stroke-dashoffset: 0; opacity: 1; }
+    > .board-pads-lit { opacity: 1; }
+  }
+}
+
+/* Metric shown as an instrument readout: recessed display with a tick scale below it. */
+.readout {
+  position: relative;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  background: var(--color-bg);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.75rem 6px;
+    height: 5px;
+    background: repeating-linear-gradient(to right, var(--color-copper-dim) 0 1px, transparent 1px 8px);
+  }
+}
+
+/* Toolkit group as a chip package: a row of pins along the top and bottom. */
+.pack {
+  position: relative;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 3px;
+  background: var(--color-surface);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 18px;
+    height: 7px;
+    background: repeating-linear-gradient(to right, var(--color-copper) 0 5px, transparent 5px 18px);
+  }
+
+  &::before { bottom: 100%; }
+  &::after { top: 100%; }
+}
+
+/* Contact links as a pin header. */
+.connector {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface);
+  padding-block: 0.5rem;
+}
+
+.pin-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem 0.5rem 3.75rem;
+
+  /* The pin and the trace that joins it to the link. */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    background: var(--color-copper);
+  }
+
+  &::before { left: 1rem; width: 12px; height: 12px; }
+  &::after { left: calc(1rem + 12px); width: 1.25rem; height: 2px; }
+
+  &:hover {
+    color: var(--color-signal);
+
+    &::before,
+    &::after { background: var(--color-signal); }
+  }
+}
+
+.logo-chip {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 6px;
+    width: 4px;
+    background: repeating-linear-gradient(to bottom, var(--color-copper) 0 3px, transparent 3px 7.5px);
+  }
+
+  &::before { right: 100%; }
+  &::after { left: 100%; }
+}
+
+/* Active nav item: a short trace from the label down to a pad on the header's edge. */
+.nav-pad {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 18px;
+  background: var(--color-signal);
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-signal);
+  }
+}
+
+.edge-fingers {
+  height: 16px;
+  margin-inline: auto;
+  max-width: 68rem;
+  background: repeating-linear-gradient(to right, var(--color-copper-dim) 0 12px, transparent 12px 20px);
+}
+
+/* All motion is opt-in: only with JavaScript on and no reduced-motion preference. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .circuit {
+    .trace {
+      stroke-dasharray: var(--l);
+      animation: draw 1.4s var(--d) cubic-bezier(0.5, 0, 0.2, 1) backwards;
+    }
+
+    .pulse {
+      opacity: 1;
+      stroke-dasharray: 14 calc(var(--l) + 28);
+      stroke-dashoffset: 16;
+      animation: travel var(--t) var(--d) linear infinite;
+    }
+
+    /* Leaves a chip just before the next one lights. */
+    .hop {
+      animation: hop 10s calc(var(--i) * 2.5s) linear infinite;
+    }
+
+    .chip-lit {
+      animation: lit 10s calc(var(--i) * 2.5s) linear infinite backwards;
+    }
+  }
+
+  /* The board that is not shown keeps only its chip timing. */
+  @media (width < 64rem) {
+    .circuit-wide :is(.trace, .pulse:not(.hop)) { animation: none; }
+  }
+
+  @media (width >= 64rem) {
+    .circuit-compact :is(.trace, .pulse:not(.hop)) { animation: none; }
+  }
+
+  .phrases {
+    grid-template-columns: 1fr;
+
+    li {
+      grid-area: 1 / 1;
+      animation: phrase 10s calc(var(--i) * 2.5s) linear infinite backwards;
+    }
+  }
+
+  .board-trace {
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s;
+  }
+
+  .board-pads-lit,
+  .nav-pad {
+    transition: opacity 0.3s;
+  }
+
+  .bus-on {
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .bus-lit {
+    transition: opacity 0.4s 0.25s;
+  }
+
+  .bus-section:not([data-live]) {
+    .bus-on { transform: scaleY(0); }
+    .bus-lit { opacity: 0; }
+  }
+
+  /* Set by RevealObserver while the hero is off screen or the tab is hidden. */
+  [data-paused] :is(.trace, .pulse, .chip-lit, .phrases li) {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: var(--l); }
+}
+
+@keyframes travel {
+  to { stroke-dashoffset: calc(var(--l) * -1px); }
+}
+
+@keyframes hop {
+  0%, 18% { stroke-dashoffset: 16; }
+  25%, 100% { stroke-dashoffset: calc(var(--l) * -1px); }
+}
+
+/* Chips and headline share one 10 s loop: 2.5 s each. */
+@keyframes lit {
+  0% { opacity: 0; }
+  2%, 24% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}
+
+@keyframes phrase {
+  0% { opacity: 0; transform: translateY(0.4em); }
+  2%, 23.5% { opacity: 1; transform: none; }
+  25%, 100% { opacity: 0; transform: translateY(-0.4em); }
 }
