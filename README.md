@@ -14,10 +14,11 @@ software engineering.
 | # | Project | Summary |
 |---|---|---|
 | 1 | **VERDE** (featured) | IoT-based hydroponics system with sensor–vision fusion for plant health monitoring and nutrient management. |
-| 2 | **Campus Lost and Found** | Full-stack web application for reporting, matching and claiming lost and found items on campus. |
-| 3 | **Water Quality Control System** | Laboratory-scale embedded prototype designed to monitor pH and TDS and control filtration. |
-| 4 | **Hera's Shield** | Proposed smart-straw IoT safety design intended to flag possible drink tampering. Concept only; not built or validated. |
-| 5 | **Ethically Me** | Digital ethics journal presented as an interactive book. [Live site](https://digital-ethics-journal.vercel.app/) |
+| 2 | **Budget Tracker** | Personal money tracker for web and Android. |
+| 3 | **Campus Lost and Found** | Full-stack web application for reporting, matching and claiming lost and found items on campus. |
+| 4 | **Water Quality Control System** | Laboratory-scale embedded prototype designed to monitor pH and TDS and control filtration. |
+| 5 | **Hera's Shield** | Proposed smart-straw IoT safety design intended to flag possible drink tampering. Concept only; not built or validated. |
+| 6 | **Ethically Me** | Digital ethics journal presented as an interactive book. [Live site](https://digital-ethics-journal.vercel.app/) |
 
 ## Site structure
 

@@ -25,7 +25,7 @@ export function Projects() {
       )}
       <ul className="mt-6 grid gap-6 md:grid-cols-2">
         {rest.map((p) => (
-          <li key={p.slug}>
+          <li key={p.slug} className={p.wide ? "md:col-span-2" : undefined}>
             <Reveal className="h-full">
               <ProjectCard project={p} />
             </Reveal>

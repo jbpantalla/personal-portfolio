@@ -12,11 +12,15 @@ export type Project = {
   role?: string;
   context: string;
   links: ProjectLink[];
+  /** Plain line under the links, e.g. why there is no demo. */
+  linksNote?: string;
   /** Real project images go in /public/projects/<slug>/. Until then a labeled placeholder is shown. */
   /** Shown uncropped (object-contain); `background` fills any space around it and should match the image's edges. */
   /** `cover` fills the frame instead, for an image made at the card's 2:1 shape: the border otherwise leaves 1px side bars. */
   image?: { src: string; alt: string; background?: string; cover?: boolean };
   featured?: boolean;
+  /** Spans both columns of the project grid, with no cover image: the gallery shows the images. */
+  wide?: boolean;
   metrics?: { value: string; label: string; detail?: string }[];
   metricsNote?: string;
   /** Rows of images shown on the card, each with a short heading. */
@@ -176,6 +180,61 @@ export const projects: Project[] = [
             name: "humidity trend chart",
             alt: "Ambient humidity trend chart, 74 samples from 12:04 AM to 6:34 AM. It climbs to a peak, then falls and levels off; the current value is 36%.",
             caption: "Ambient humidity: 74 samples.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "budget-tracker",
+    title: "Budget Tracker",
+    subtitle: "Personal money tracker for web and Android",
+    category: "Full-Stack Web and Android",
+    summary:
+      "A private, single-user money tracker. A React website with an Android app built around it records spending and cash received, shows a three-month balance outlook from recurring and one-time plans, and reads receipt photos through a server function. Nothing is saved until the receipt reading has been checked and Save is tapped.",
+    stack: ["React", "Vite", "TypeScript", "Supabase", "Capacitor", "Android"],
+    role: "Decided what the app does and how it looks, and tested it on my phone, including receipt scanning on 20 real receipts.",
+    context: "Personal project",
+    links: [{ label: "GitHub", href: "https://github.com/jbpantalla/budget-tracker" }],
+    linksNote: "No public demo: private app with a sign-in. Screenshots use sample data.",
+    wide: true,
+    galleries: [
+      {
+        title: "Screens (sample data)",
+        columns: 2,
+        frame: "#000000",
+        figures: [
+          {
+            src: "/projects/budget-tracker/budget-home.png",
+            width: 1280,
+            height: 1113,
+            name: "home screenshot",
+            alt: "Budget Tracker home screen showing a balance ring, spending by category and recent entries, using sample data",
+            caption: "Home: balance and spending by category. Sample data.",
+          },
+          {
+            src: "/projects/budget-tracker/budget-outlook.png",
+            width: 1280,
+            height: 1156,
+            name: "outlook screenshot",
+            alt: "Budget Tracker outlook screen with a balance chart, monthly table and a below-zero warning, using sample data",
+            caption: "Outlook: three-month balance forecast with lowest balance. Sample data.",
+          },
+          {
+            src: "/projects/budget-tracker/budget-plans.png",
+            width: 1280,
+            height: 800,
+            name: "plans screenshot",
+            alt: "Budget Tracker plans screen listing recurring and one-time items, using sample data",
+            caption: "Plans: recurring and one-time items. Sample data.",
+          },
+          {
+            src: "/projects/budget-tracker/budget-receipt-check.png",
+            width: 1280,
+            height: 1128,
+            name: "receipt check screenshot",
+            alt: "Budget Tracker receipt check screen showing a made-up receipt beside the fields read from it, using sample data",
+            caption: "Check the receipt: reading shown beside a made-up receipt. Sample data.",
           },
         ],
       },

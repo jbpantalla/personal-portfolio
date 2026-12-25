@@ -131,15 +131,15 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="board flex h-full flex-col p-5 sm:p-6">
-      <Visual project={project} sizes={CARD_SIZES} className="aspect-[2/1] w-full" />
-      <div className="mt-6 flex flex-1 flex-col">
+    <article className={`board flex h-full flex-col p-5 ${project.wide ? "sm:p-10" : "sm:p-6"}`}>
+      {!project.wide && <Visual project={project} sizes={CARD_SIZES} className="aspect-[2/1] w-full" />}
+      <div className={`${project.wide ? "" : "mt-6 "}flex flex-1 flex-col`}>
         <Meta project={project} />
         <h3 className="mt-3 text-xl font-semibold tracking-tight text-fg sm:text-2xl">{project.title}</h3>
         <p className="mt-1 text-sm text-fg/80">{project.subtitle}</p>
-        <p className="mt-4 text-[0.92rem] leading-relaxed text-muted">{project.summary}</p>
+        <p className={`mt-4 text-[0.92rem] leading-relaxed text-muted ${project.wide ? "max-w-xl" : ""}`}>{project.summary}</p>
         {project.role && (
-          <p className="mt-4 text-sm text-muted">
+          <p className={`mt-4 text-sm text-muted ${project.wide ? "max-w-xl" : ""}`}>
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">My role </span>
             <span className="text-fg/90">{project.role}</span>
           </p>
@@ -160,11 +160,12 @@ export function ProjectCard({ project }: { project: Project }) {
         </ul>
         {project.galleries && (
           <div className="mt-6">
-            <ProjectGalleries galleries={project.galleries} width="half" />
+            <ProjectGalleries galleries={project.galleries} width={project.wide ? "full" : "half"} />
           </div>
         )}
         <div className="mt-auto">
           <Links project={project} />
+          {project.linksNote && <p className="mt-2 text-sm text-muted">{project.linksNote}</p>}
         </div>
       </div>
       <BoardFrame trace />
