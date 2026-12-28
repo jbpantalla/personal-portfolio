@@ -193,7 +193,7 @@ export const projects: Project[] = [
     summary:
       "A private, single-user money tracker. A React website with an Android app built around it records spending and cash received, shows a three-month balance outlook from recurring and one-time plans, and reads receipt photos through a server function. Nothing is saved until the receipt reading has been checked and Save is tapped.",
     stack: ["React", "Vite", "TypeScript", "Supabase", "Capacitor", "Android"],
-    role: "Decided what the app does and how it looks, and tested it on my phone, including receipt scanning on 20 real receipts.",
+    role: "Built the whole project and tested it on my phone, including receipt scanning on 20 real receipts.",
     context: "Personal project",
     links: [{ label: "GitHub", href: "https://github.com/jbpantalla/budget-tracker" }],
     linksNote: "No public demo: private app with a sign-in. Screenshots use sample data.",
